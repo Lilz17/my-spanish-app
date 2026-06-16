@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Spanish Learning Form</h2>
+    <form id="wordForm">
+        <input type="text" id="spanish" placeholder="Spanish Word" required>
+        <input type="text" id="english" placeholder="English Meaning" required>
+        <select id="type">
+            <option value="noun">Noun</option>
+            <option value="verb">Verb</option>
+            <option value="adjective">Adjective</option>
+        </select>
+        <button type="submit">Add to List</button>
+    </form>
+
+    <script>
+        document.getElementById('wordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                spanish: document.getElementById('spanish').value,
+                english: document.getElementById('english').value,
+                type: document.getElementById('type').value
+            };
+
+            // Sending data to the Flask Backend
+            await fetch('http://localhost:5000/api/add-word', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            alert('Saved!');
+        });
+    </script>
+</body>
+</html>
